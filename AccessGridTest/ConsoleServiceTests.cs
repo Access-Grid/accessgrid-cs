@@ -1831,11 +1831,13 @@ public class ConsoleServiceTests
             "id": "org_1",
             "name": "My Org",
             "slug": "my-org",
-            "first_name": "Ada",
-            "last_name": "Lovelace",
-            "phone": "+1-555-0000",
-            "full_address": "1 Main St, NY NY",
-            "status": "pending",
+            "email": null,
+            "hid_admin_email": "og_org_1@admin.example.com",
+            "first_name": null,
+            "last_name": null,
+            "phone": null,
+            "full_address": null,
+            "status": "awaiting_invite",
             "created_at": "2025-03-01T00:00:00Z"
         }
         """;
@@ -1853,8 +1855,8 @@ public class ConsoleServiceTests
         Assert.That(result.Id, Is.EqualTo("org_1"));
         Assert.That(result.Name, Is.EqualTo("My Org"));
         Assert.That(result.Slug, Is.EqualTo("my-org"));
-        Assert.That(result.FirstName, Is.EqualTo("Ada"));
-        Assert.That(result.Status, Is.EqualTo("pending"));
+        Assert.That(result.HidAdminEmail, Is.EqualTo("og_org_1@admin.example.com"));
+        Assert.That(result.Status, Is.EqualTo("awaiting_invite"));
 
         _mockHttpClient.Verify(x => x.SendAsync(It.Is<HttpRequestMessage>(req =>
             req.Method == HttpMethod.Post &&
@@ -1863,7 +1865,46 @@ public class ConsoleServiceTests
     }
 
     [Test]
-    public async Task HIDOrgsCreateAsync_SendsEmail()
+    public async Task HIDOrgsCreateAsync_NameOnly_SendsName()
+    {
+        var json = """
+        {
+            "id": "org_1",
+            "name": "My Org",
+            "slug": "my-org",
+            "hid_admin_email": "og_org_1@admin.example.com",
+            "status": "awaiting_invite"
+        }
+        """;
+
+        string? capturedBody = null;
+        _mockHttpClient
+            .Setup(x => x.SendAsync(It.IsAny<HttpRequestMessage>()))
+            .Returns<HttpRequestMessage>(async req =>
+            {
+                if (req.Content != null)
+                    capturedBody = await req.Content.ReadAsStringAsync();
+                return new HttpResponseMessage(HttpStatusCode.OK)
+                {
+                    Content = new StringContent(json, Encoding.UTF8, "application/json")
+                };
+            });
+
+        var result = await _client.Console.HID.Orgs.CreateAsync(new CreateHIDOrgRequest
+        {
+            Name = "My Org"
+        });
+
+        Assert.That(capturedBody, Is.Not.Null);
+        Assert.That(capturedBody, Does.Contain("\"name\":\"My Org\""));
+        Assert.That(capturedBody, Does.Not.Contain("\"email\""));
+        Assert.That(capturedBody, Does.Not.Contain("\"phone\""));
+        Assert.That(result.HidAdminEmail, Is.EqualTo("og_org_1@admin.example.com"));
+        Assert.That(result.Status, Is.EqualTo("awaiting_invite"));
+    }
+
+    [Test]
+    public async Task HIDOrgsCreateAsync_SendsLegacyFields()
     {
         var json = """
         {
@@ -1902,6 +1943,10 @@ public class ConsoleServiceTests
         {
             Assert.That(capturedBody, Does.Contain("\"email\""));
             Assert.That(capturedBody, Does.Contain("ada@example.com"));
+            Assert.That(capturedBody, Does.Contain("\"full_address\""));
+            Assert.That(capturedBody, Does.Contain("\"phone\""));
+            Assert.That(capturedBody, Does.Contain("\"first_name\""));
+            Assert.That(capturedBody, Does.Contain("\"last_name\""));
         });
     }
 
@@ -1914,11 +1959,13 @@ public class ConsoleServiceTests
                 "id": "org_1",
                 "name": "Org One",
                 "slug": "org-one",
-                "first_name": "Ada",
-                "last_name": "Lovelace",
-                "phone": "+1-555-0000",
-                "full_address": "1 Main St",
-                "status": "active",
+                "email": null,
+                "hid_admin_email": "og_org_1@admin.example.com",
+                "first_name": null,
+                "last_name": null,
+                "phone": null,
+                "full_address": null,
+                "status": "awaiting_invite",
                 "created_at": "2025-03-01T00:00:00Z"
             },
             {
@@ -1941,6 +1988,8 @@ public class ConsoleServiceTests
         Assert.That(result, Has.Count.EqualTo(2));
         Assert.That(result[0].Id, Is.EqualTo("org_1"));
         Assert.That(result[0].Name, Is.EqualTo("Org One"));
+        Assert.That(result[0].HidAdminEmail, Is.EqualTo("og_org_1@admin.example.com"));
+        Assert.That(result[0].Status, Is.EqualTo("awaiting_invite"));
         Assert.That(result[1].Id, Is.EqualTo("org_2"));
         Assert.That(result[1].Status, Is.EqualTo("pending"));
     }
