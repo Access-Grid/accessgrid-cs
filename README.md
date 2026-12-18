@@ -5,7 +5,7 @@ Official C# SDK for interacting with the AccessGrid API.
 ## Installation
 
 ```
-Install-Package accessgrid -Version 1.14.0
+Install-Package accessgrid -Version 1.15.0
 ```
 
 ## Authentication
