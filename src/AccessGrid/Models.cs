@@ -1252,6 +1252,12 @@ namespace AccessGrid
         [JsonPropertyName("slug")]
         public string Slug { get; set; }
 
+        [JsonPropertyName("email")]
+        public string Email { get; set; }
+
+        [JsonPropertyName("hid_admin_email")]
+        public string HidAdminEmail { get; set; }
+
         [JsonPropertyName("first_name")]
         public string FirstName { get; set; }
 
@@ -1280,7 +1286,7 @@ namespace AccessGrid
         public string Name { get; set; }
 
         /// <summary>
-        /// Required if you intend to activate the organization later
+        /// Deprecated: accepted for backwards compatibility but ignored by the API
         /// </summary>
         [JsonPropertyName("email")]
         public string Email { get; set; }
