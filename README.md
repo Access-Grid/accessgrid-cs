@@ -1018,16 +1018,13 @@ public async Task CreateOrgAsync()
 
     var org = await client.Console.HID.Orgs.CreateAsync(new CreateHIDOrgRequest
     {
-        Name = "My Org",
-        Email = "admin@example.com",
-        FullAddress = "1 Main St, NY NY",
-        Phone = "+1-555-0000",
-        FirstName = "Ada",
-        LastName = "Lovelace"
+        Name = "My Org"
     });
 
     Console.WriteLine($"Created org: {org.Name} (ID: {org.Id})");
     Console.WriteLine($"Slug: {org.Slug}");
+    Console.WriteLine($"Admin email: {org.HidAdminEmail}");
+    Console.WriteLine($"Status: {org.Status}");
 }
 ```
 
@@ -1055,6 +1052,9 @@ public async Task ListOrgsAsync()
 ```
 
 #### Activate an HID org
+
+> **Deprecated:** activation is automatic and the activate endpoint always returns `410 Gone`.
+> Add the `hid_admin_email` returned when creating the org as an admin user in your Origo portal instead.
 
 ```csharp
 using AccessGrid;
