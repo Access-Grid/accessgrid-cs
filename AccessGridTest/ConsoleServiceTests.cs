@@ -1836,6 +1836,7 @@ public class ConsoleServiceTests
             "phone": "+1-555-0000",
             "full_address": "1 Main St, NY NY",
             "status": "pending",
+            "mobile_ready": false,
             "created_at": "2025-03-01T00:00:00Z"
         }
         """;
@@ -1855,6 +1856,7 @@ public class ConsoleServiceTests
         Assert.That(result.Slug, Is.EqualTo("my-org"));
         Assert.That(result.FirstName, Is.EqualTo("Ada"));
         Assert.That(result.Status, Is.EqualTo("pending"));
+        Assert.That(result.MobileReady, Is.EqualTo(false));
 
         _mockHttpClient.Verify(x => x.SendAsync(It.Is<HttpRequestMessage>(req =>
             req.Method == HttpMethod.Post &&
@@ -1919,6 +1921,7 @@ public class ConsoleServiceTests
                 "phone": "+1-555-0000",
                 "full_address": "1 Main St",
                 "status": "active",
+                "mobile_ready": false,
                 "created_at": "2025-03-01T00:00:00Z"
             },
             {
@@ -1930,6 +1933,7 @@ public class ConsoleServiceTests
                 "phone": "+1-555-1111",
                 "full_address": "2 Main St",
                 "status": "pending",
+                "mobile_ready": true,
                 "created_at": "2025-03-02T00:00:00Z"
             }
         ]
@@ -1941,8 +1945,10 @@ public class ConsoleServiceTests
         Assert.That(result, Has.Count.EqualTo(2));
         Assert.That(result[0].Id, Is.EqualTo("org_1"));
         Assert.That(result[0].Name, Is.EqualTo("Org One"));
+        Assert.That(result[0].MobileReady, Is.EqualTo(false));
         Assert.That(result[1].Id, Is.EqualTo("org_2"));
         Assert.That(result[1].Status, Is.EqualTo("pending"));
+        Assert.That(result[1].MobileReady, Is.EqualTo(true));
     }
 
     [Test]
@@ -1968,6 +1974,7 @@ public class ConsoleServiceTests
             "phone": "+1-555-0000",
             "full_address": "1 Main St",
             "status": "active",
+            "mobile_ready": true,
             "created_at": "2025-03-01T00:00:00Z"
         }
         """;
@@ -1982,6 +1989,7 @@ public class ConsoleServiceTests
         Assert.That(result.Id, Is.EqualTo("org_1"));
         Assert.That(result.Name, Is.EqualTo("My Org"));
         Assert.That(result.Status, Is.EqualTo("active"));
+        Assert.That(result.MobileReady, Is.EqualTo(true));
 
         _mockHttpClient.Verify(x => x.SendAsync(It.Is<HttpRequestMessage>(req =>
             req.Method == HttpMethod.Post &&
