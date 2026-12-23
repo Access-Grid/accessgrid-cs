@@ -1267,6 +1267,9 @@ namespace AccessGrid
         [JsonPropertyName("status")]
         public string Status { get; set; }
 
+        [JsonPropertyName("mobile_ready")]
+        public bool? MobileReady { get; set; }
+
         [JsonPropertyName("created_at")]
         public string CreatedAt { get; set; }
     }
