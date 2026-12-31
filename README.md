@@ -1028,6 +1028,7 @@ public async Task CreateOrgAsync()
 
     Console.WriteLine($"Created org: {org.Name} (ID: {org.Id})");
     Console.WriteLine($"Slug: {org.Slug}");
+    Console.WriteLine($"Mobile ready: {org.MobileReady}");
 }
 ```
 
@@ -1049,7 +1050,7 @@ public async Task ListOrgsAsync()
 
     foreach (var org in orgs)
     {
-        Console.WriteLine($"Org ID: {org.Id}, Name: {org.Name}, Slug: {org.Slug}");
+        Console.WriteLine($"Org ID: {org.Id}, Name: {org.Name}, Slug: {org.Slug}, Mobile ready: {org.MobileReady}");
     }
 }
 ```
