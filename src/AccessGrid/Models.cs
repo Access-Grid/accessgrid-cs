@@ -1252,9 +1252,16 @@ namespace AccessGrid
         [JsonPropertyName("slug")]
         public string Slug { get; set; }
 
+        /// <summary>
+        /// Deprecated: no longer collected, so this is null on orgs created under the new flow
+        /// </summary>
         [JsonPropertyName("email")]
         public string Email { get; set; }
 
+        /// <summary>
+        /// The address to add as an admin user in your HID Origo portal. HID mails the temporary
+        /// password to it. Invite it with the Org Admin, MI Administrator and RM Administrator roles.
+        /// </summary>
         [JsonPropertyName("hid_admin_email")]
         public string HidAdminEmail { get; set; }
 
@@ -1291,15 +1298,27 @@ namespace AccessGrid
         [JsonPropertyName("email")]
         public string Email { get; set; }
 
+        /// <summary>
+        /// Deprecated: accepted for backwards compatibility but ignored by the API
+        /// </summary>
         [JsonPropertyName("full_address")]
         public string FullAddress { get; set; }
 
+        /// <summary>
+        /// Deprecated: accepted for backwards compatibility but ignored by the API
+        /// </summary>
         [JsonPropertyName("phone")]
         public string Phone { get; set; }
 
+        /// <summary>
+        /// Deprecated: accepted for backwards compatibility but ignored by the API
+        /// </summary>
         [JsonPropertyName("first_name")]
         public string FirstName { get; set; }
 
+        /// <summary>
+        /// Deprecated: accepted for backwards compatibility but ignored by the API
+        /// </summary>
         [JsonPropertyName("last_name")]
         public string LastName { get; set; }
     }
@@ -1476,6 +1495,12 @@ namespace AccessGrid
 
         [JsonPropertyName("name")]
         public string? Name { get; set; }
+
+        /// <summary>
+        /// The address to add as an admin user in your HID Origo portal
+        /// </summary>
+        [JsonPropertyName("hid_admin_email")]
+        public string? HidAdminEmail { get; set; }
     }
 
     /// <summary>

@@ -486,7 +486,8 @@ namespace AccessGrid
 
         /// <summary>
         /// Deprecated: the activate endpoint now always returns 410 Gone.
-        /// HID org activation is automatic; invite the hid_admin_email address in the Origo portal instead.
+        /// HID org activation is automatic; invite the hid_admin_email address in the Origo portal
+        /// instead, with the Org Admin, MI Administrator and RM Administrator roles.
         /// </summary>
         public async Task<HIDOrg> ActivateAsync(CompleteHIDOrgRequest request)
         {

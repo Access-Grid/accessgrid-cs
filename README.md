@@ -1028,6 +1028,8 @@ public async Task CreateOrgAsync()
 }
 ```
 
+Add the returned `HidAdminEmail` as an admin user in your Origo portal, with the **Org Admin**, **MI Administrator** and **RM Administrator** roles. Setup continues automatically from there.
+
 #### List HID orgs
 
 ```csharp
@@ -1055,29 +1057,7 @@ public async Task ListOrgsAsync()
 
 > **Deprecated:** activation is automatic and the activate endpoint always returns `410 Gone`.
 > Add the `hid_admin_email` returned when creating the org as an admin user in your Origo portal instead.
-
-```csharp
-using AccessGrid;
-using System;
-using System.Threading.Tasks;
-
-public async Task CompleteRegistrationAsync()
-{
-    var accountId = Environment.GetEnvironmentVariable("ACCOUNT_ID");
-    var secretKey = Environment.GetEnvironmentVariable("SECRET_KEY");
-
-    var client = new AccessGridClient(accountId, secretKey);
-
-    var result = await client.Console.HID.Orgs.ActivateAsync(new CompleteHIDOrgRequest
-    {
-        Email = "admin@example.com",
-        Password = "hid-password-123"
-    });
-
-    Console.WriteLine($"Completed registration for org: {result.Name}");
-    Console.WriteLine($"Status: {result.Status}");
-}
-```
+> The portal needs the **Org Admin**, **MI Administrator** and **RM Administrator** roles. Setup continues automatically from there.
 
 ## Testing Your Application Code
 
