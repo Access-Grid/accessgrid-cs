@@ -56,7 +56,8 @@ public class WebhookEventTests
         {
             "account_org_id": "org_123",
             "slug": "acme-corp",
-            "name": "Acme Corp"
+            "name": "Acme Corp",
+            "hid_admin_email": "og_org_123@admin.example.com"
         }
         """;
 
@@ -67,6 +68,7 @@ public class WebhookEventTests
             Assert.That(evt.Id, Is.EqualTo("org_123"));
             Assert.That(evt.Slug, Is.EqualTo("acme-corp"));
             Assert.That(evt.Name, Is.EqualTo("Acme Corp"));
+            Assert.That(evt.HidAdminEmail, Is.EqualTo("og_org_123@admin.example.com"));
         });
     }
 
@@ -171,6 +173,7 @@ public class WebhookEventTests
             Assert.That(evt.Id, Is.EqualTo("org_123"));
             Assert.That(evt.Slug, Is.Null);
             Assert.That(evt.Name, Is.Null);
+            Assert.That(evt.HidAdminEmail, Is.Null);
         });
     }
 }
