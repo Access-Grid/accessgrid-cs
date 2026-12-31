@@ -1077,7 +1077,6 @@ public async Task CompleteRegistrationAsync()
 
     Console.WriteLine($"Completed registration for org: {result.Name}");
     Console.WriteLine($"Status: {result.Status}");
-    Console.WriteLine($"Mobile ready: {result.MobileReady}");
 }
 ```
 

@@ -1267,6 +1267,11 @@ namespace AccessGrid
         [JsonPropertyName("status")]
         public string Status { get; set; }
 
+        /// <summary>
+        /// True once the org's mobile capability has been verified and it can be used with
+        /// mobile passes. This is separate from <see cref="Status"/>, so an org can be
+        /// "completed" and not yet mobile ready.
+        /// </summary>
         [JsonPropertyName("mobile_ready")]
         public bool? MobileReady { get; set; }
 
